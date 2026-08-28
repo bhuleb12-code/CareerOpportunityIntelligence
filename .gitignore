@@ -28,3 +28,7 @@ Thumbs.db
 
 # Generated report directory
 data/fit_reports/
+# Generated normalized job directory
+data/normalized_jobs/
+# Generated normalized job directory
+data/normalized_jobs/

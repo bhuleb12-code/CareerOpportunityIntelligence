@@ -1,3 +1,4 @@
+
 from .base_collector import BaseJobCollector
 
 
@@ -35,14 +36,23 @@ class MockJobCollector(BaseJobCollector):
             "Germany"
         )
 
+        source_id = (
+            self.source_name
+            .upper()
+            .replace(" ", "-")
+        )
+
         jobs = [
             {
-                "job_id": "MOCK-001",
+                "job_id": f"MOCK-{source_id}-001",
 
                 "source": {
                     "name": self.source_name,
                     "type": "mock",
-                    "url": "https://example.com/jobs/MOCK-001"
+                    "url": (
+                        f"https://example.com/jobs/"
+                        f"MOCK-{source_id}-001"
+                    )
                 },
 
                 "employer": {
@@ -126,7 +136,10 @@ class MockJobCollector(BaseJobCollector):
                 ),
 
                 "application": {
-                    "url": "https://example.com/apply/MOCK-001",
+                    "url": (
+                        f"https://example.com/apply/"
+                        f"MOCK-{source_id}-001"
+                    ),
                     "deadline": "",
                     "application_method": "Online"
                 }
@@ -134,3 +147,23 @@ class MockJobCollector(BaseJobCollector):
         ]
 
         return jobs
+
+
+if __name__ == "__main__":
+    collector = MockJobCollector(
+        "German Jobs"
+    )
+
+    jobs = collector.search(
+        {
+            "role": "Business Analyst",
+            "country": "Germany"
+        }
+    )
+
+    for job in jobs:
+        print(
+            job["job_id"],
+            "->",
+            job["position"]["title"]
+        )
