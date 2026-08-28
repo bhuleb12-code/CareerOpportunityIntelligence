@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+
+  "equivalencies": {
+    "power bi": [
+      "microsoft power bi",
+      "powerbi",
+      "power bi desktop",
+      "power bi service"
+    ],
+
+    "sql": [
+      "structured query language",
+      "mysql",
+      "sql server",
+      "microsoft sql server",
+      "spark sql"
+    ],
+
+    "python": [
+      "python programming",
+      "python programming language"
+    ],
+
+    "business analysis": [
+      "business analyst",
+      "requirements analysis",
+      "business requirements analysis",
+      "business process analysis",
+      "systems analysis"
+    ],
+
+    "stakeholder communication": [
+      "stakeholder engagement",
+      "stakeholder management",
+      "stakeholder needs analysis",
+      "stakeholder relations",
+      "cross functional collaboration"
+    ],
+
+    "data modelling": [
+      "data modeling",
+      "data model",
+      "data modelling"
+    ],
+
+    "business intelligence": [
+      "bi",
+      "business intelligence",
+      "power bi",
+      "tableau",
+      "reporting and analytics"
+    ],
+
+    "erp": [
+      "enterprise resource planning",
+      "syspro erp",
+      "syspro",
+      "sap",
+      "sap s/4hana",
+      "sap s/4hana cloud"
+    ],
+
+    "digital transformation": [
+      "digital transformation support",
+      "digital transformation initiatives",
+      "digitalization",
+      "digitalisation"
+    ],
+
+    "data analytics": [
+      "data analysis",
+      "data analytics",
+      "data science and analytics",
+      "analytics"
+    ],
+
+    "database": [
+      "database design",
+      "database administration",
+      "mysql",
+      "sql server",
+      "databricks",
+      "spark sql"
+    ]
+  }
+}

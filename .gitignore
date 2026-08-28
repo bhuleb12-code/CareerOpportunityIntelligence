@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Generated job-analysis outputs
+data/normalized_*.json
+data/*_fit_report.json
+
+# Temporary files
+*.tmp
+*.temp
+
+# Local configuration / secrets
+.env
+
+# OS files
+Thumbs.db
+.DS_Store
