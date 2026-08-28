@@ -10,7 +10,10 @@ env/
 
 # Generated job-analysis outputs
 data/normalized_*.json
+data/*_normalized.json
 data/*_fit_report.json
+data/collected_*.json
+data/ranked_jobs.json
 
 # Temporary files
 *.tmp
