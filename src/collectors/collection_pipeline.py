@@ -4,6 +4,10 @@ from datetime import datetime, timezone
 
 from src.collectors.collector_manager import CollectorManager
 from src.collectors.mock_collector import MockJobCollector
+from src.collectors.search_config import (
+    load_profile,
+    build_search_config
+)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -41,12 +45,58 @@ def save_jobs(jobs, file_path):
         )
 
 
+def build_collection_parameters(profile):
+    """
+    Build the search parameters used by the current
+    collector interface.
+
+    The profile may contain multiple target roles and
+    locations. For the current mock collection stage,
+    the first configured role and location are used.
+    """
+
+    search_config = build_search_config(
+        profile
+    )
+
+    roles = search_config.get(
+        "roles",
+        []
+    )
+
+    locations = search_config.get(
+        "locations",
+        []
+    )
+
+    if not roles:
+        raise ValueError(
+            "No target roles found in career profile."
+        )
+
+    if not locations:
+        raise ValueError(
+            "No target locations found in career profile."
+        )
+
+    return {
+        "role": roles[0],
+        "country": locations[0]
+    }
+
+
 def main():
 
     print(
         "JobHunter AI - Collection Pipeline"
     )
     print("=" * 40)
+
+    profile = load_profile()
+
+    search_parameters = build_collection_parameters(
+        profile
+    )
 
     manager = CollectorManager()
 
@@ -62,11 +112,6 @@ def main():
         )
     )
 
-    search_parameters = {
-        "role": "Business Analyst",
-        "country": "Germany"
-    }
-
     print(
         "Collectors:",
         ", ".join(
@@ -80,6 +125,7 @@ def main():
     )
 
     for key, value in search_parameters.items():
+
         print(
             f"  {key}: {value}"
         )

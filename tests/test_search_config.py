@@ -1,4 +1,9 @@
+from src.collectors.collection_pipeline import (
+    build_collection_parameters
+)
+
 from src.collectors.search_config import build_search_config
+
 
 
 def test_search_config_uses_candidate_target_roles():
@@ -141,3 +146,75 @@ def test_search_config_handles_missing_profile_fields():
     assert search_config["locations"] == []
     assert search_config["technical_skills"] == []
     assert search_config["domains"] == []
+def test_build_collection_parameters_uses_first_role_and_location():
+    profile = {
+        "target_roles": [
+            "Business Analyst",
+            "Systems Analyst"
+        ],
+        "target_locations": [
+            "Germany",
+            "Netherlands"
+        ],
+        "technical_skills": {},
+        "domain_experience": []
+    }
+
+    parameters = build_collection_parameters(
+        profile
+    )
+
+    assert parameters == {
+        "role": "Business Analyst",
+        "country": "Germany"
+    }
+
+
+def test_build_collection_parameters_requires_target_role():
+    profile = {
+        "target_roles": [],
+        "target_locations": [
+            "Germany"
+        ],
+        "technical_skills": {},
+        "domain_experience": []
+    }
+
+    try:
+        build_collection_parameters(
+            profile
+        )
+
+        assert False, (
+            "Expected ValueError for missing target roles."
+        )
+
+    except ValueError as error:
+        assert str(error) == (
+            "No target roles found in career profile."
+        )
+
+
+def test_build_collection_parameters_requires_target_location():
+    profile = {
+        "target_roles": [
+            "Business Analyst"
+        ],
+        "target_locations": [],
+        "technical_skills": {},
+        "domain_experience": []
+    }
+
+    try:
+        build_collection_parameters(
+            profile
+        )
+
+        assert False, (
+            "Expected ValueError for missing target locations."
+        )
+
+    except ValueError as error:
+        assert str(error) == (
+            "No target locations found in career profile."
+        )
