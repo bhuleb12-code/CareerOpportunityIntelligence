@@ -1,12 +1,11 @@
 import json
+import sys
 from pathlib import Path
 from datetime import datetime, timezone
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = PROJECT_ROOT / "data" / "job_schema.json"
-TEST_JOB_PATH = PROJECT_ROOT / "data" / "test_raw_job.json"
-OUTPUT_PATH = PROJECT_ROOT / "data" / "normalized_test_job.json"
 
 
 def load_json(file_path):
@@ -27,7 +26,9 @@ def normalize_job(raw_job):
     """
 
     schema = load_schema()
-    job = schema["job"]
+
+    # Create a fresh copy so the schema itself is not modified.
+    job = json.loads(json.dumps(schema["job"]))
 
     source = raw_job.get("source", {})
     employer = raw_job.get("employer", {})
@@ -111,11 +112,17 @@ def normalize_job(raw_job):
         "responsibilities", []
     )
 
-    job["benefits"] = raw_job.get("benefits", [])
+    job["benefits"] = raw_job.get(
+        "benefits", []
+    )
 
-    job["description"] = raw_job.get("description", "")
+    job["description"] = raw_job.get(
+        "description", ""
+    )
 
-    job["application"]["url"] = application.get("url", "")
+    job["application"]["url"] = application.get(
+        "url", ""
+    )
     job["application"]["deadline"] = application.get(
         "deadline", ""
     )
@@ -128,7 +135,12 @@ def normalize_job(raw_job):
 
 def save_json(data, file_path):
     """Save data as formatted JSON."""
-    with open(file_path, "w", encoding="utf-8") as file:
+    with open(
+        file_path,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
         json.dump(
             data,
             file,
@@ -138,22 +150,51 @@ def save_json(data, file_path):
 
 
 def main():
+
     print("JobHunter AI - Job Normalizer")
     print("=" * 40)
 
+    if len(sys.argv) != 2:
+        print()
+        print("Usage:")
+        print(
+            "python src\\analysis\\job_normalizer.py "
+            "data\\<job_file>.json"
+        )
+        sys.exit(1)
+
+    input_path = Path(sys.argv[1])
+
+    if not input_path.is_absolute():
+        input_path = PROJECT_ROOT / input_path
+
+    if not input_path.exists():
+        print()
+        print("ERROR: Input file not found.")
+        print("Input:", input_path)
+        sys.exit(1)
+
+    output_path = (
+        input_path.parent
+        / f"{input_path.stem}_normalized.json"
+    )
+
     print("Loading raw job...")
-    raw_job = load_json(TEST_JOB_PATH)
+    raw_job = load_json(input_path)
 
     print("Normalizing job...")
     normalized_job = normalize_job(raw_job)
 
     print("Saving normalized job...")
-    save_json(normalized_job, OUTPUT_PATH)
+    save_json(
+        normalized_job,
+        output_path
+    )
 
     print()
     print("Normalization successful.")
-    print("Input :", TEST_JOB_PATH)
-    print("Output:", OUTPUT_PATH)
+    print("Input :", input_path)
+    print("Output:", output_path)
     print("Job ID:", normalized_job["job_id"])
     print("Title :", normalized_job["position"]["title"])
     print("Employer:", normalized_job["employer"]["name"])
