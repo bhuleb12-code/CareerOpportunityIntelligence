@@ -44,6 +44,32 @@ def load_reports(file_paths):
     return reports
 
 
+def resolve_report_paths(paths):
+    """Resolve individual report files and directories."""
+
+    report_paths = []
+
+    for path in paths:
+
+        if path.is_dir():
+
+            report_paths.extend(
+                sorted(path.glob("*.json"))
+            )
+
+        elif path.is_file():
+
+            report_paths.append(path)
+
+        else:
+
+            raise FileNotFoundError(
+                f"Report path not found: {path}"
+            )
+
+    return report_paths
+
+
 def rank_reports(reports):
     """
     Rank job-fit reports by descending fit score.
@@ -152,6 +178,20 @@ def main():
 
     print(
         "Reports:",
+        len(report_paths)
+    )
+
+    print()
+    print(
+        "Resolving fit reports..."
+    )
+
+    report_paths = resolve_report_paths(
+        report_paths
+    )
+
+    print(
+        "Fit reports found:",
         len(report_paths)
     )
 

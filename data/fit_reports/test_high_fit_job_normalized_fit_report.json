@@ -1,0 +1,66 @@
+{
+  "job_id": "TEST-003",
+  "job_title": "Business Analyst",
+  "employer": "Example Industrial Systems GmbH",
+  "fit_score": 99.0,
+  "recommendation": "STRONG MATCH",
+  "category_scores": {
+    "technical_skills": {
+      "score": 96.67,
+      "direct_matches": [
+        "SQL",
+        "Python"
+      ],
+      "equivalent_matches": [
+        {
+          "job_requirement": "Power BI",
+          "candidate_skill": "microsoft power bi",
+          "canonical_skill": "power bi"
+        }
+      ],
+      "transferable": [],
+      "missing": []
+    },
+    "business_skills": {
+      "score": 100.0,
+      "direct_matches": [
+        "Business Analysis",
+        "Stakeholder Engagement"
+      ],
+      "equivalent_matches": [],
+      "transferable": [],
+      "missing": []
+    },
+    "experience": {
+      "score": 100.0,
+      "required_experience": [
+        "3+ years of business systems experience"
+      ],
+      "matched_industries": [
+        "Manufacturing"
+      ],
+      "missing_industries": []
+    },
+    "education": {
+      "score": 100.0,
+      "status": "candidate_has_formal_education"
+    },
+    "language": {
+      "score": 100.0,
+      "matched": [
+        "English"
+      ],
+      "missing": []
+    }
+  },
+  "matched_skills": [
+    "SQL",
+    "Python",
+    "Power BI",
+    "Business Analysis",
+    "Stakeholder Engagement"
+  ],
+  "transferable_skills": [],
+  "missing_skills": [],
+  "potential_risks": []
+}
