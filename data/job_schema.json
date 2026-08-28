@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "job": {
+    "job_id": "",
+    "source": {
+      "name": "",
+      "type": "",
+      "url": "",
+      "collected_at": ""
+    },
+    "employer": {
+      "name": "",
+      "industry": "",
+      "company_url": ""
+    },
+    "position": {
+      "title": "",
+      "employment_type": "",
+      "contract_type": "",
+      "seniority": "",
+      "department": ""
+    },
+    "location": {
+      "city": "",
+      "region": "",
+      "country": "",
+      "remote": false,
+      "hybrid": false,
+      "relocation_support": false
+    },
+    "language_requirements": [],
+    "salary": {
+      "currency": "",
+      "minimum": null,
+      "maximum": null,
+      "period": ""
+    },
+    "requirements": {
+      "education": [],
+      "experience": [],
+      "technical_skills": [],
+      "business_skills": [],
+      "industry_experience": [],
+      "certifications": [],
+      "languages": []
+    },
+    "responsibilities": [],
+    "benefits": [],
+    "description": "",
+    "application": {
+      "url": "",
+      "deadline": "",
+      "application_method": ""
+    },
+    "matching": {
+      "status": "unscored",
+      "fit_score": null,
+      "recommendation": "",
+      "matched_skills": [],
+      "transferable_skills": [],
+      "missing_skills": [],
+      "potential_risks": []
+    }
+  }
+}
