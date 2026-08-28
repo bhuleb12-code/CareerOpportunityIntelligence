@@ -1,0 +1,86 @@
+{
+  "job_id": "TEST-003",
+  "source": {
+    "name": "Test Job Source",
+    "type": "job_board",
+    "url": "https://example.com/job/TEST-003",
+    "collected_at": "2026-08-28T10:36:39.395355+00:00"
+  },
+  "employer": {
+    "name": "Example Industrial Systems GmbH",
+    "industry": "Manufacturing",
+    "company_url": ""
+  },
+  "position": {
+    "title": "Business Analyst",
+    "employment_type": "Full-time",
+    "contract_type": "Permanent",
+    "seniority": "Mid-level",
+    "department": "Business Systems"
+  },
+  "location": {
+    "city": "Munich",
+    "region": "Bavaria",
+    "country": "Germany",
+    "remote": false,
+    "hybrid": true,
+    "relocation_support": true
+  },
+  "language_requirements": [
+    "English"
+  ],
+  "salary": {
+    "currency": "EUR",
+    "minimum": 60000,
+    "maximum": 75000,
+    "period": "year"
+  },
+  "requirements": {
+    "education": [
+      "Bachelor's degree in IT or related field"
+    ],
+    "experience": [
+      "3+ years of business systems experience"
+    ],
+    "technical_skills": [
+      "SQL",
+      "Python",
+      "Power BI"
+    ],
+    "business_skills": [
+      "Business Analysis",
+      "Stakeholder Engagement"
+    ],
+    "industry_experience": [
+      "Manufacturing"
+    ],
+    "certifications": [],
+    "languages": [
+      "English"
+    ]
+  },
+  "responsibilities": [
+    "Analyse business requirements",
+    "Develop business intelligence reports",
+    "Support digital transformation initiatives"
+  ],
+  "benefits": [
+    "Hybrid working",
+    "Professional development"
+  ],
+  "description": "Business systems analyst supporting manufacturing and digital transformation.",
+  "application": {
+    "url": "https://example.com/apply/TEST-003",
+    "deadline": "",
+    "application_method": "Online"
+  },
+  "matching": {
+    "status": "unscored",
+    "fit_score": null,
+    "recommendation": "",
+    "matched_skills": [],
+    "transferable_skills": [],
+    "missing_skills": [],
+    "potential_risks": []
+  }
+}

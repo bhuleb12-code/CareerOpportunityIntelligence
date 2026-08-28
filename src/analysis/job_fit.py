@@ -1,3 +1,5 @@
+
+import argparse
 import json
 import re
 from pathlib import Path
@@ -8,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROFILE_PATH = PROJECT_ROOT / "config" / "career_profile.json"
 JOB_PATH = PROJECT_ROOT / "data" / "normalized_test_job.json"
 EQUIVALENCY_PATH = PROJECT_ROOT / "config" / "skill_equivalencies.json"
-OUTPUT_PATH = PROJECT_ROOT / "data" / "test_fit_report.json"
+DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "data" / "fit_reports"
 
 
 WEIGHTS = {
@@ -22,22 +24,41 @@ WEIGHTS = {
 
 def load_json(file_path):
     """Load a JSON file."""
-    with open(file_path, "r", encoding="utf-8") as file:
+
+    with open(
+        file_path,
+        "r",
+        encoding="utf-8"
+    ) as file:
+
         return json.load(file)
 
 
 def normalize_text(value):
     """Normalize text for comparison."""
+
     value = str(value).lower()
     value = value.replace("&", "and")
-    value = re.sub(r"[^a-z0-9+#.\- ]+", " ", value)
-    value = re.sub(r"\s+", " ", value)
+    value = re.sub(
+        r"[^a-z0-9+#.\- ]+",
+        " ",
+        value
+    )
+    value = re.sub(
+        r"\s+",
+        " ",
+        value
+    )
+
     return value.strip()
 
 
 def load_equivalencies():
     """Load skill equivalency configuration."""
-    data = load_json(EQUIVALENCY_PATH)
+
+    data = load_json(
+        EQUIVALENCY_PATH
+    )
 
     equivalencies = {}
 
@@ -72,20 +93,30 @@ def build_candidate_skill_set(profile):
     )
 
     for category_values in technical_skills.values():
+
         for skill in category_values:
-            skills.add(normalize_text(skill))
+
+            skills.add(
+                normalize_text(skill)
+            )
 
     for skill in profile.get(
         "business_skills",
         []
     ):
-        skills.add(normalize_text(skill))
+
+        skills.add(
+            normalize_text(skill)
+        )
 
     for skill in profile.get(
         "domain_experience",
         []
     ):
-        skills.add(normalize_text(skill))
+
+        skills.add(
+            normalize_text(skill)
+        )
 
     return skills
 
@@ -100,7 +131,9 @@ def build_candidate_evidence(profile):
         {}
     ).items():
 
-        evidence[normalize_text(skill)] = details
+        evidence[
+            normalize_text(skill)
+        ] = details
 
     return evidence
 
@@ -119,14 +152,13 @@ def find_equivalent_skill(
         requirement
     )
 
-    # Direct match.
     if requirement_normalized in candidate_skills:
+
         return {
             "type": "direct",
             "candidate_skill": requirement
         }
 
-    # Check equivalency groups.
     for canonical, alternatives in equivalencies.items():
 
         if requirement_normalized not in alternatives:
@@ -179,9 +211,13 @@ def match_items(
         if result:
 
             if result["type"] == "direct":
-                direct_matches.append(requirement)
+
+                direct_matches.append(
+                    requirement
+                )
 
             elif result["type"] == "equivalent":
+
                 equivalent_matches.append({
                     "job_requirement": requirement,
                     "candidate_skill": result[
@@ -216,7 +252,10 @@ def match_items(
                 break
 
         if not partial_match:
-            missing.append(requirement)
+
+            missing.append(
+                requirement
+            )
 
     return (
         direct_matches,
@@ -368,10 +407,13 @@ def score_experience(
         )
 
         if normalized in candidate_domains:
+
             matched_industries.append(
                 industry
             )
+
         else:
+
             missing_industries.append(
                 industry
             )
@@ -389,8 +431,11 @@ def score_experience(
         )
 
         if "10+" in summary:
+
             experience_score = 100.0
+
         else:
+
             experience_score = 70.0
 
     if required_industries:
@@ -401,6 +446,7 @@ def score_experience(
         ) * 100
 
     else:
+
         industry_score = 100.0
 
     final_score = (
@@ -433,6 +479,7 @@ def score_education(
     )
 
     if not requirements:
+
         return {
             "score": 100.0,
             "status": "not_required"
@@ -444,6 +491,7 @@ def score_education(
     )
 
     if education:
+
         return {
             "score": 100.0,
             "status": "candidate_has_formal_education"
@@ -475,6 +523,7 @@ def score_languages(
     }
 
     if not required_languages:
+
         return {
             "score": 100.0,
             "matched": [],
@@ -491,9 +540,16 @@ def score_languages(
         )
 
         if normalized in candidate_languages:
-            matched.append(language)
+
+            matched.append(
+                language
+            )
+
         else:
-            missing.append(language)
+
+            missing.append(
+                language
+            )
 
     score = (
         len(matched)
@@ -631,11 +687,13 @@ def generate_fit_report(
     potential_risks = []
 
     if language["missing"]:
+
         potential_risks.append(
             "One or more required languages are not confirmed."
         )
 
     if experience["missing_industries"]:
+
         potential_risks.append(
             "Required industry experience is not confirmed."
         )
@@ -680,105 +738,82 @@ def save_json(
         )
 
 
-def main():
-    """Run the Job Fit Engine."""
+def resolve_job_paths(
+    input_path
+):
+    """Resolve a single normalized job or a directory of jobs."""
 
-    import argparse
+    if input_path.is_dir():
 
-    parser = argparse.ArgumentParser(
-        description="JobHunter AI - Job Fit Engine"
-    )
+        job_paths = sorted(
+            input_path.glob("*.json")
+        )
 
-    parser.add_argument(
-        "job_file",
-        nargs="?",
-        default=str(JOB_PATH),
-        help="Path to normalized job JSON file"
-    )
+    elif input_path.is_file():
 
-    parser.add_argument(
-        "--output",
-        default=None,
-        help="Optional output path for the fit report"
-    )
+        job_paths = [
+            input_path
+        ]
 
-    args = parser.parse_args()
-
-    job_path = Path(args.job_file)
-
-    if not job_path.is_absolute():
-        job_path = PROJECT_ROOT / job_path
-
-    if not job_path.exists():
-        print()
-        print("ERROR: Job file not found:")
-        print(job_path)
-        return 1
-
-    if args.output:
-        output_path = Path(args.output)
-
-        if not output_path.is_absolute():
-            output_path = PROJECT_ROOT / output_path
     else:
-        output_path = (
-            PROJECT_ROOT
-            / "data"
+
+        raise FileNotFoundError(
+            f"Job path not found: {input_path}"
+        )
+
+    if not job_paths:
+
+        raise FileNotFoundError(
+            f"No JSON job files found in: {input_path}"
+        )
+
+    return job_paths
+
+
+def build_output_path(
+    job_path,
+    output_path,
+    batch_mode
+):
+    """Determine output path for a job-fit report."""
+
+    if batch_mode:
+
+        output_path.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        return (
+            output_path
             / f"{job_path.stem}_fit_report.json"
         )
 
-    print(
-        "JobHunter AI - Job Fit Engine"
-    )
-    print("=" * 40)
+    if output_path:
 
-    print(
-        "Loading candidate profile..."
+        output_path.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        return output_path
+
+    return (
+        job_path.parent
+        / f"{job_path.stem}_fit_report.json"
     )
 
-    profile = load_json(
-        PROFILE_PATH
-    )
 
-    print(
-        "Loading job..."
-    )
+def process_job(
+    job_path,
+    profile,
+    equivalencies,
+    output_path
+):
+    """Generate and save a fit report for one job."""
 
     job = load_json(
         job_path
-    )
-
-    equivalencies = (
-        load_equivalencies()
-    )
-
-    print()
-
-    print(
-        "Candidate:",
-        profile[
-            "candidate"
-        ]["name"]
-    )
-
-    print(
-        "Job:",
-        job[
-            "position"
-        ]["title"]
-    )
-
-    print(
-        "Employer:",
-        job[
-            "employer"
-        ]["name"]
-    )
-
-    print()
-
-    print(
-        "Calculating semantic fit..."
     )
 
     report = generate_fit_report(
@@ -792,122 +827,212 @@ def main():
         output_path
     )
 
-    print()
+    return report
 
-    print(
-        "FIT SCORE:",
-        report[
-            "fit_score"
-        ]
-    )
 
-    print(
-        "RECOMMENDATION:",
-        report[
-            "recommendation"
-        ]
-    )
+def print_report_summary(
+    report,
+    output_path
+):
+    """Print a concise fit-report summary."""
 
     print()
-
     print(
-        "Direct matches:"
+        f"Job: {report['job_title']}"
     )
 
-    for item in report[
-        "category_scores"
-    ]["technical_skills"][
-        "direct_matches"
-    ]:
+    print(
+        f"Employer: {report['employer']}"
+    )
 
-        print(
-            "  +",
-            item
+    print(
+        f"FIT SCORE: {report['fit_score']}"
+    )
+
+    print(
+        f"RECOMMENDATION: "
+        f"{report['recommendation']}"
+    )
+
+    print(
+        "Report:",
+        output_path
+    )
+
+
+def main():
+    """Run the Job Fit Engine."""
+
+    parser = argparse.ArgumentParser(
+        description="JobHunter AI - Job Fit Engine"
+    )
+
+    parser.add_argument(
+        "job_path",
+        nargs="?",
+        default=str(JOB_PATH),
+        help=(
+            "Path to a normalized job JSON file "
+            "or directory of normalized jobs"
+        )
+    )
+
+    parser.add_argument(
+        "--output",
+        default=None,
+        help=(
+            "Output report path for single-job mode "
+            "or output directory for batch mode"
+        )
+    )
+
+    args = parser.parse_args()
+
+    input_path = Path(
+        args.job_path
+    )
+
+    if not input_path.is_absolute():
+
+        input_path = (
+            PROJECT_ROOT
+            / input_path
         )
 
-    for item in report[
-        "category_scores"
-    ]["business_skills"][
-        "direct_matches"
-    ]:
+    try:
 
-        print(
-            "  +",
-            item
+        job_paths = resolve_job_paths(
+            input_path
         )
 
-    print()
+    except FileNotFoundError as error:
 
-    print(
-        "Equivalent matches:"
-    )
+        print()
+        print(
+            "ERROR:",
+            error
+        )
 
-    for category in [
-        "technical_skills",
-        "business_skills"
-    ]:
+        return 1
 
-        for item in report[
-            "category_scores"
-        ][category][
-            "equivalent_matches"
-        ]:
+    batch_mode = input_path.is_dir()
 
-            print(
-                "  ≈",
-                item[
-                    "job_requirement"
-                ],
-                "<-",
-                item[
-                    "candidate_skill"
-                ]
+    if args.output:
+
+        output_path = Path(
+            args.output
+        )
+
+        if not output_path.is_absolute():
+
+            output_path = (
+                PROJECT_ROOT
+                / output_path
             )
 
+    else:
+
+        output_path = (
+            DEFAULT_OUTPUT_DIR
+            if batch_mode
+            else None
+        )
+
+    print(
+        "JobHunter AI - Job Fit Engine"
+    )
+
+    print(
+        "=" * 40
+    )
+
+    print(
+        "Jobs:",
+        len(job_paths)
+    )
+
     print()
 
     print(
-        "Transferable:"
+        "Loading candidate profile..."
     )
 
-    for item in report[
-        "transferable_skills"
-    ]:
+    profile = load_json(
+        PROFILE_PATH
+    )
+
+    equivalencies = (
+        load_equivalencies()
+    )
+
+    print(
+        "Candidate:",
+        profile[
+            "candidate"
+        ]["name"]
+    )
+
+    print()
+
+    print(
+        "Processing jobs..."
+    )
+
+    reports = []
+
+    for job_path in job_paths:
+
+        report_output_path = (
+            build_output_path(
+                job_path,
+                output_path,
+                batch_mode
+            )
+        )
+
+        print()
+        print(
+            "Loading job:",
+            job_path.name
+        )
+
+        job = load_json(
+            job_path
+        )
 
         print(
-            "  ~",
-            item[
-                "job_requirement"
-            ],
-            "<-",
-            item[
-                "candidate_skill"
-            ]
+            "Calculating semantic fit..."
+        )
+
+        report = generate_fit_report(
+            profile,
+            job,
+            equivalencies
+        )
+
+        save_json(
+            report,
+            report_output_path
+        )
+
+        reports.append(
+            report
+        )
+
+        print_report_summary(
+            report,
+            report_output_path
         )
 
     print()
 
     print(
-        "Missing:"
-    )
-
-    for item in report[
-        "missing_skills"
-    ]:
-
-        print(
-            "  -",
-            item
-        )
-
-    print()
-
-    print(
-        "Report saved to:"
+        "Fit analysis complete."
     )
 
     print(
-        output_path
+        "Reports generated:",
+        len(reports)
     )
 
     return 0
@@ -917,3 +1042,4 @@ if __name__ == "__main__":
     raise SystemExit(
         main()
     )
+

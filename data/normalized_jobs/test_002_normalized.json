@@ -1,0 +1,89 @@
+{
+  "job_id": "TEST-002",
+  "source": {
+    "name": "Test Job Source",
+    "type": "job_board",
+    "url": "https://example.com/job/TEST-002",
+    "collected_at": "2026-08-28T10:35:44.788418+00:00"
+  },
+  "employer": {
+    "name": "Example Cloud Software Company",
+    "industry": "Software Development",
+    "company_url": ""
+  },
+  "position": {
+    "title": "Senior Frontend Cloud Developer",
+    "employment_type": "Full-time",
+    "contract_type": "Permanent",
+    "seniority": "Senior",
+    "department": "Software Engineering"
+  },
+  "location": {
+    "city": "Berlin",
+    "region": "Berlin",
+    "country": "Germany",
+    "remote": false,
+    "hybrid": false,
+    "relocation_support": false
+  },
+  "language_requirements": [
+    "German"
+  ],
+  "salary": {
+    "currency": "EUR",
+    "minimum": 70000,
+    "maximum": 95000,
+    "period": "year"
+  },
+  "requirements": {
+    "education": [
+      "Bachelor's degree in Computer Science or Software Engineering"
+    ],
+    "experience": [
+      "5+ years of professional frontend development"
+    ],
+    "technical_skills": [
+      "React",
+      "Angular",
+      "TypeScript",
+      "JavaScript",
+      "AWS",
+      "Kubernetes"
+    ],
+    "business_skills": [
+      "Software Architecture",
+      "Technical Leadership"
+    ],
+    "industry_experience": [
+      "Software Development"
+    ],
+    "certifications": [],
+    "languages": [
+      "German"
+    ]
+  },
+  "responsibilities": [
+    "Develop frontend applications",
+    "Design cloud-native software solutions",
+    "Lead frontend engineering activities"
+  ],
+  "benefits": [
+    "Remote work",
+    "Professional development"
+  ],
+  "description": "Senior frontend cloud developer responsible for designing and implementing modern cloud-native applications.",
+  "application": {
+    "url": "https://example.com/apply/TEST-002",
+    "deadline": "",
+    "application_method": "Online"
+  },
+  "matching": {
+    "status": "unscored",
+    "fit_score": null,
+    "recommendation": "",
+    "matched_skills": [],
+    "transferable_skills": [],
+    "missing_skills": [],
+    "potential_risks": []
+  }
+}
