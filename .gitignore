@@ -25,3 +25,6 @@ data/ranked_jobs.json
 # OS files
 Thumbs.db
 .DS_Store
+
+# Generated report directory
+data/fit_reports/
