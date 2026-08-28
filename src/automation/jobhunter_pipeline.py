@@ -3,6 +3,7 @@ from pathlib import Path
 
 from src.collectors import collection_pipeline
 from src.analysis.job_normalizer import normalize_job, save_json
+from src.analysis.job_requirement_extractor import extract_requirements
 from src.analysis.job_fit import (
     load_equivalencies,
     load_json as load_fit_json,
@@ -21,7 +22,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 COLLECTED_JOBS_PATH = (
     PROJECT_ROOT
     / "data"
-    / "collected_test_jobs.json"
+ / "collected_jobs.json"
 )
 
 NORMALIZED_JOBS_DIR = (
@@ -89,7 +90,7 @@ def collect_jobs():
 
 
 def normalize_jobs(jobs):
-    """Normalize all collected jobs."""
+    """Normalize and extract requirements from all collected jobs."""
 
     print()
     print("STEP 2 - JOB NORMALIZATION")
@@ -104,8 +105,15 @@ def normalize_jobs(jobs):
 
     for job in jobs:
 
+        # Step 1: Normalize the raw job
         normalized_job = normalize_job(
             job
+        )
+
+        # Step 2: Extract requirements from
+        # the job description
+        normalized_job = extract_requirements(
+            normalized_job
         )
 
         job_id = normalized_job.get(
@@ -137,6 +145,26 @@ def normalize_jobs(jobs):
             f"Normalized: "
             f"{normalized_job['position']['title']} "
             f"-> {output_path.name}"
+        )
+
+        print(
+            f"  Technical skills: "
+            f"{len(normalized_job['requirements']['technical_skills'])}"
+        )
+
+        print(
+            f"  Business skills: "
+            f"{len(normalized_job['requirements']['business_skills'])}"
+        )
+
+        print(
+            f"  Experience: "
+            f"{len(normalized_job['requirements']['experience'])}"
+        )
+
+        print(
+            f"  Languages: "
+            f"{len(normalized_job['requirements']['languages'])}"
         )
 
     print()

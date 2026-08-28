@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "usajobs",
+      "name": "USAJOBS",
+      "region": "USA",
+      "type": "api",
+      "enabled": true,
+      "search_url_template": "https://www.usajobs.gov/Search/Results?k={keywords}&l={location}",
+      "search_mode": "api"
+    },
+    {
+      "id": "jobbank_canada",
+      "name": "Job Bank Canada",
+      "region": "Canada",
+      "type": "api_or_search",
+      "enabled": true,
+      "search_url_template": "https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring={keywords}&locationstring={location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "eures",
+      "name": "EURES",
+      "region": "Europe",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://europa.eu/eures/portal/jv-se/search?keywords={keywords}&location={location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "seek_australia",
+      "name": "SEEK Australia",
+      "region": "Australia",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.seek.com.au/{keywords}-jobs/in-{location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "seek_new_zealand",
+      "name": "SEEK New Zealand",
+      "region": "New Zealand",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.seek.co.nz/{keywords}-jobs/in-{location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "region": "Global",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.linkedin.com/jobs/search/?keywords={keywords}&location={location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "indeed",
+      "name": "Indeed",
+      "region": "Global",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.indeed.com/jobs?q={keywords}&l={location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "glassdoor",
+      "name": "Glassdoor",
+      "region": "Global",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.glassdoor.com/Job/jobs.htm?sc.keyword={keywords}&locT=C&locId={location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "stepstone",
+      "name": "StepStone",
+      "region": "Europe",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.stepstone.de/jobs/{keywords}/in-{location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "totaljobs",
+      "name": "Totaljobs",
+      "region": "UK",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.totaljobs.com/jobs/{keywords}/in-{location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "cv_library",
+      "name": "CV-Library",
+      "region": "UK",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.cv-library.co.uk/search-jobs?text={keywords}&location={location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "irishjobs",
+      "name": "IrishJobs",
+      "region": "Ireland",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.irishjobs.ie/jobs/{keywords}/in-{location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "jobs_ie",
+      "name": "Jobs.ie",
+      "region": "Ireland",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.jobs.ie/jobs/{keywords}/{location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "workable",
+      "name": "Workable",
+      "region": "Global",
+      "type": "board",
+      "enabled": true,
+      "search_url_template": "https://jobs.workable.com/search?query={keywords}&location={location}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "greenhouse",
+      "name": "Greenhouse",
+      "region": "Global",
+      "type": "board",
+      "enabled": true,
+      "search_url_template": "https://www.greenhouse.com/en/job-board",
+      "search_mode": "landing"
+    },
+    {
+      "id": "lever",
+      "name": "Lever",
+      "region": "Global",
+      "type": "board",
+      "enabled": true,
+      "search_url_template": "https://jobs.lever.co/",
+      "search_mode": "landing"
+    },
+    {
+      "id": "remotive",
+      "name": "Remotive",
+      "region": "Global",
+      "type": "api_or_search",
+      "enabled": true,
+      "search_url_template": "https://remotive.com/remote-jobs/search?search={keywords}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "weworkremotely",
+      "name": "We Work Remotely",
+      "region": "Global",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://weworkremotely.com/remote-jobs/search?term={keywords}",
+      "search_mode": "direct"
+    },
+    {
+      "id": "arbeitnow",
+      "name": "Arbeitnow",
+      "region": "Europe",
+      "type": "api_or_search",
+      "enabled": true,
+      "search_url_template": "https://arbeitnow.com/",
+      "search_mode": "landing"
+    },
+    {
+      "id": "make_it_in_germany",
+      "name": "Make it in Germany",
+      "region": "Germany",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.make-it-in-germany.com/en/working-in-germany/job-listings",
+      "search_mode": "landing"
+    },
+    {
+      "id": "jobserve",
+      "name": "JobServe",
+      "region": "Global",
+      "type": "search",
+      "enabled": true,
+      "search_url_template": "https://www.jobserve.com/gb/en/Job-Search/",
+      "search_mode": "landing"
+    }
+  ]
+}

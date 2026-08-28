@@ -14,10 +14,14 @@ data/*_normalized.json
 data/*_fit_report.json
 data/collected_*.json
 data/ranked_jobs.json
+data/fit_reports/
+data/normalized_jobs/
 
-# Temporary files
+# Debug / temporary files
 *.tmp
 *.temp
+*.html
+*.js
 
 # Local configuration / secrets
 .env
@@ -25,10 +29,3 @@ data/ranked_jobs.json
 # OS files
 Thumbs.db
 .DS_Store
-
-# Generated report directory
-data/fit_reports/
-# Generated normalized job directory
-data/normalized_jobs/
-# Generated normalized job directory
-data/normalized_jobs/

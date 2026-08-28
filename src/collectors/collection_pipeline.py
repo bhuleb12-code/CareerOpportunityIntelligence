@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from src.collectors.collector_manager import CollectorManager
-from src.collectors.mock_collector import MockJobCollector
+from src.collectors.eures_collector import EURESJobCollector
 from src.collectors.search_config import (
     load_profile,
     build_search_config
@@ -15,7 +15,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_PATH = (
     PROJECT_ROOT
     / "data"
-    / "collected_test_jobs.json"
+    / "collected_jobs.json"
 )
 
 
@@ -47,12 +47,7 @@ def save_jobs(jobs, file_path):
 
 def build_collection_parameters(profile):
     """
-    Build the search parameters used by the current
-    collector interface.
-
-    The profile may contain multiple target roles and
-    locations. For the current mock collection stage,
-    the first configured role and location are used.
+    Build search parameters from the candidate career profile.
     """
 
     search_config = build_search_config(
@@ -81,42 +76,25 @@ def build_collection_parameters(profile):
 
     return {
         "role": roles[0],
-        "country": locations[0]
+        "country": locations[0],
+        "limit": 20
     }
 
 
 def main():
 
     print(
-        "JobHunter AI - Collection Pipeline"
+        "JobHunter AI - Real Job Collection Pipeline"
     )
-    print("=" * 40)
 
+    print("=" * 50)
+
+    # Load candidate profile
     profile = load_profile()
 
+    # Build search parameters
     search_parameters = build_collection_parameters(
         profile
-    )
-
-    manager = CollectorManager()
-
-    manager.register(
-        MockJobCollector(
-            "German Jobs"
-        )
-    )
-
-    manager.register(
-        MockJobCollector(
-            "International Jobs"
-        )
-    )
-
-    print(
-        "Collectors:",
-        ", ".join(
-            manager.list_collectors()
-        )
     )
 
     print()
@@ -130,14 +108,49 @@ def main():
             f"  {key}: {value}"
         )
 
-    print()
-    print(
-        "Collecting jobs..."
+    # Create collector manager
+    manager = CollectorManager()
+
+    # Register REAL EURES collector
+    manager.register(
+        EURESJobCollector(
+            "EURES"
+        )
     )
 
-    jobs = manager.search_all(
-        search_parameters
+    print()
+    print(
+        "Collectors:",
+        ", ".join(
+            manager.list_collectors()
+        )
     )
+
+    print()
+    print(
+        "Collecting real jobs..."
+    )
+
+    try:
+
+        jobs = manager.search_all(
+            search_parameters
+        )
+
+    except Exception as error:
+
+        print()
+        print(
+            "[ERROR] Job collection failed."
+        )
+
+        print(
+            type(error).__name__,
+            ":",
+            error
+        )
+
+        return
 
     valid_jobs = jobs
 
@@ -156,6 +169,7 @@ def main():
         len(valid_jobs)
     )
 
+    # Save results
     save_jobs(
         valid_jobs,
         OUTPUT_PATH
@@ -170,14 +184,72 @@ def main():
         OUTPUT_PATH
     )
 
+    # Display jobs
     print()
 
-    for job in valid_jobs:
+    if not valid_jobs:
 
         print(
-            f"{job['source']['name']} -> "
-            f"{job['position']['title']} -> "
-            f"{job['employer']['name']}"
+            "No valid jobs were returned."
+        )
+
+        return
+
+    print(
+        "Collected jobs:"
+    )
+
+    print(
+        "-" * 70
+    )
+
+    for number, job in enumerate(
+        valid_jobs,
+        start=1
+    ):
+
+        source = (
+            job
+            .get("source", {})
+            .get("name", "Unknown source")
+        )
+
+        title = (
+            job
+            .get("position", {})
+            .get("title", "Untitled position")
+        )
+
+        employer = (
+            job
+            .get("employer", {})
+            .get("name", "Unknown employer")
+        )
+
+        country = (
+            job
+            .get("location", {})
+            .get("country", "")
+        )
+
+        print(
+            f"{number}. {title}"
+        )
+
+        print(
+            f"   Employer: {employer}"
+        )
+
+        print(
+            f"   Country:  {country}"
+        )
+
+        print(
+            f"   Source:   {source}"
+        )
+
+        print(
+            "-" * 70
         )
 
 
