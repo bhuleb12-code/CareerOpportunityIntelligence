@@ -1,0 +1,421 @@
+{
+  "profile_version": "1.0",
+  "candidate": {
+    "name": "Blessing Taurai Chikowore",
+    "professional_title": "Business and Systems Analyst",
+    "location": "Johannesburg, Gauteng, South Africa",
+    "nationality": "Zimbabwean",
+    "willing_to_relocate_internationally": true,
+    "career_summary": "Business and Systems Analyst with 10+ years of experience across enterprise systems support, ERP solutions, business analysis, digital transformation, data analytics, and IT training."
+  },
+
+  "target_roles": [
+    "Business Analyst",
+    "Systems Analyst",
+    "Business Systems Analyst",
+    "Data Analyst",
+    "Business Intelligence Analyst",
+    "BI Analyst",
+    "ERP Consultant",
+    "SAP Integration Analyst",
+    "Digital Transformation Analyst",
+    "IT Consultant",
+    "Data Engineer"
+  ],
+
+  "target_locations": [
+    "Germany",
+    "Netherlands",
+    "Norway",
+    "Sweden",
+    "Denmark",
+    "Switzerland",
+    "European Union"
+  ],
+
+  "education": [
+    {
+      "qualification": "Bachelor of Science in Information Technology",
+      "institution": "Institute of Development Management (IDM)",
+      "specialisation": [
+        "Networking",
+        "Software Engineering"
+      ]
+    },
+    {
+      "qualification": "International Advanced Diploma in Computer Studies",
+      "institution": "NCC Education, UK",
+      "major": [
+        "Advanced Programming",
+        "Business Management"
+      ]
+    },
+    {
+      "qualification": "Certified Database Designer & Administrator",
+      "institution": "NIIT"
+    },
+    {
+      "qualification": "Object Oriented Application Programming",
+      "institution": "NIIT"
+    }
+  ],
+
+  "professional_experience": [
+    {
+      "role": "IT Consultant & Systems Analyst",
+      "organisation": "Trey Research & Consulting",
+      "location": "Johannesburg, South Africa",
+      "start": "2020-07",
+      "end": "present",
+      "areas": [
+        "Business systems support",
+        "Business requirements analysis",
+        "Stakeholder needs analysis",
+        "System and database solutions",
+        "Digital transformation",
+        "End-user training",
+        "Systems adoption",
+        "Enterprise technologies",
+        "ERP",
+        "Business intelligence",
+        "AI-enabled business tools"
+      ]
+    },
+    {
+      "role": "Computer Science Facilitator / IT Trainer",
+      "organisation": "Boston Technology Campus",
+      "location": "Benoni, South Africa",
+      "start": "2017-07",
+      "end": "2018-06",
+      "areas": [
+        "Programming",
+        "Databases",
+        "Systems concepts",
+        "Technical training"
+      ]
+    },
+    {
+      "role": "IT Consultant & Training Facilitator",
+      "organisation": "Workers University College",
+      "location": "Mbabane, Eswatini",
+      "start": "2014-04",
+      "end": "2017-04",
+      "areas": [
+        "Programming",
+        "Databases",
+        "Business IT systems",
+        "Systems concepts",
+        "Business process alignment",
+        "Corporate training",
+        "Academic training"
+      ]
+    },
+    {
+      "role": "Systems Administrator / ERP Support",
+      "organisation": "Swazi Poultry Processors (SPP)",
+      "location": "Matsapha, Eswatini",
+      "start": "2010-03",
+      "end": "2014-02",
+      "industry": "Manufacturing and processing",
+      "areas": [
+        "SYSPRO ERP",
+        "ERP support",
+        "Systems troubleshooting",
+        "Access support",
+        "Operational continuity",
+        "Windows Server environments"
+      ]
+    }
+  ],
+
+  "project_experience": [
+    {
+      "project": "NIST Smart Manufacturing Analytics",
+      "domain": "Manufacturing",
+      "technologies": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "Spark SQL",
+        "Tableau",
+        "Power BI",
+        "Git",
+        "GitHub"
+      ],
+      "areas": [
+        "Manufacturing telemetry",
+        "Data quality analysis",
+        "Operational data analysis",
+        "Time-series analytics",
+        "Machine operational classification",
+        "Manufacturing capacity analysis",
+        "Data processing",
+        "Analytical pipelines",
+        "Business intelligence"
+      ]
+    },
+    {
+      "project": "Machine Capacity Expansion & Investment Analysis",
+      "domain": "Manufacturing",
+      "technologies": [
+        "Python",
+        "SQL",
+        "Tableau",
+        "Power BI"
+      ],
+      "areas": [
+        "Productive capacity analysis",
+        "Machine comparison",
+        "Capital investment analysis",
+        "Telemetry-driven decision support",
+        "Operational performance analysis"
+      ]
+    },
+    {
+      "project": "Procurement & Supplier Performance Analytics",
+      "domain": "Procurement",
+      "technologies": [
+        "Power BI",
+        "SQL",
+        "Python"
+      ],
+      "areas": [
+        "Supplier performance",
+        "Procurement analytics",
+        "Dashboard development",
+        "Business reporting"
+      ]
+    },
+    {
+      "project": "Digital Transformation Readiness Analytics",
+      "domain": "Digital Transformation",
+      "technologies": [
+        "Python",
+        "SQL",
+        "Power BI"
+      ],
+      "areas": [
+        "Digital transformation",
+        "Readiness analysis",
+        "Data analytics",
+        "Decision support"
+      ]
+    }
+  ],
+
+  "technical_skills": {
+    "programming": [
+      "Python",
+      "C#",
+      ".NET",
+      "Java",
+      "C++"
+    ],
+    "databases": [
+      "SQL",
+      "MySQL",
+      "Database Design",
+      "Database Administration",
+      "Databricks",
+      "Spark SQL"
+    ],
+    "business_intelligence": [
+      "Microsoft Power BI",
+      "DAX",
+      "Tableau",
+      "Data Modelling",
+      "Reporting & Analytics"
+    ],
+    "enterprise_systems": [
+      "SYSPRO ERP",
+      "SAP",
+      "SAP S/4HANA Cloud",
+      "SAP Commerce Cloud",
+      "SAP Analytics Cloud",
+      "SAP Datasphere",
+      "SAP Business Data Cloud"
+    ],
+    "infrastructure": [
+      "Windows Server",
+      "Enterprise Systems Support"
+    ],
+    "development_tools": [
+      "Git",
+      "GitHub"
+    ],
+    "methodologies": [
+      "Agile",
+      "SCRUM",
+      "Business Process Analysis",
+      "Systems Analysis"
+    ]
+  },
+
+  "business_skills": [
+    "Business Analysis",
+    "Systems Analysis",
+    "Requirements Analysis",
+    "Business Process Analysis",
+    "Stakeholder Engagement",
+    "Digital Transformation",
+    "Operational Systems Support",
+    "Problem Solving",
+    "Cross-Functional Collaboration",
+    "Technical Documentation",
+    "Training and Facilitation",
+    "End-User Enablement",
+    "User Support and Coaching",
+    "Decision Support",
+    "Data Analysis"
+  ],
+
+  "domain_experience": [
+    "Manufacturing",
+    "ERP",
+    "Business Intelligence",
+    "Data Analytics",
+    "Digital Transformation",
+    "IT Systems",
+    "Procurement",
+    "Enterprise Systems",
+    "Education and Training"
+  ],
+
+  "certifications_and_professional_development": [
+    "Diploma in Financial Management for Managers",
+    "Industry 4.0",
+    "Business Analyst",
+    "SAP Commerce Cloud & SAP S/4HANA Integration",
+    "SAP S/4HANA Cloud Public Edition - Asset Management Configuration",
+    "SAP Service Processes in SAP S/4HANA Cloud Public Edition",
+    "SAP Business Network Solutions",
+    "SAP Analytics Cloud",
+    "SAP Datasphere",
+    "SAP Business Data Cloud",
+    "SAP Business AI & Finance Processes",
+    "Data Science & Analytics",
+    "Mathematics for Data Science",
+    "Python Libraries for Data Science",
+    "Prompt Engineering Applications",
+    "Microsoft Power BI Data Modelling with DAX",
+    "AI for Business Professionals",
+    "Critical Thinking in the AI Era",
+    "Digital Leadership in Business",
+    "JMP Statistical Thinking and Problem Solving"
+  ],
+
+  "languages": {
+    "English": {
+      "status": "professional"
+    },
+    "German": {
+      "status": "unknown"
+    }
+  },
+
+  "skill_evidence": {
+    "Python": {
+      "evidence_type": "project",
+      "evidence": [
+        "NIST Smart Manufacturing Analytics",
+        "Data analytics projects",
+        "Analytical data processing"
+      ],
+      "confidence": "high"
+    },
+    "SQL": {
+      "evidence_type": "professional_and_project",
+      "evidence": [
+        "Database experience",
+        "Manufacturing analytics",
+        "Databricks and Spark SQL",
+        "Data analysis projects"
+      ],
+      "confidence": "high"
+    },
+    "Power BI": {
+      "evidence_type": "project_and_professional_development",
+      "evidence": [
+        "Business intelligence projects",
+        "Data modelling with DAX",
+        "Analytics dashboards"
+      ],
+      "confidence": "high"
+    },
+    "Tableau": {
+      "evidence_type": "project",
+      "evidence": [
+        "NIST Smart Manufacturing Analytics",
+        "Manufacturing capacity analysis"
+      ],
+      "confidence": "high"
+    },
+    "Databricks": {
+      "evidence_type": "project",
+      "evidence": [
+        "NIST Smart Manufacturing Analytics",
+        "Spark SQL analytics"
+      ],
+      "confidence": "high"
+    },
+    "SAP": {
+      "evidence_type": "professional_development_and_exposure",
+      "evidence": [
+        "SAP S/4HANA Cloud",
+        "SAP Commerce Cloud",
+        "SAP Analytics Cloud",
+        "SAP Datasphere",
+        "SAP Business Data Cloud"
+      ],
+      "confidence": "medium"
+    },
+    "SYSPRO ERP": {
+      "evidence_type": "professional",
+      "evidence": [
+        "Systems Administrator / ERP Support",
+        "Manufacturing environment"
+      ],
+      "confidence": "high"
+    },
+    "Manufacturing": {
+      "evidence_type": "professional_and_project",
+      "evidence": [
+        "Swazi Poultry Processors",
+        "NIST Smart Manufacturing Analytics",
+        "Machine capacity analysis"
+      ],
+      "confidence": "high"
+    },
+    "Business Analysis": {
+      "evidence_type": "professional",
+      "evidence": [
+        "Requirements analysis",
+        "Stakeholder needs analysis",
+        "System and database solutions",
+        "Business process alignment"
+      ],
+      "confidence": "high"
+    }
+  },
+
+  "known_gaps": [
+    "Infor LN",
+    "PLM/PDM systems",
+    "German language proficiency level not established",
+    "Specific German technical vocational qualification"
+  ],
+
+  "application_preferences": {
+    "willing_to_relocate": true,
+    "international_roles": true,
+    "preferred_employment_types": [
+      "Permanent",
+      "Fixed-term"
+    ],
+    "preferred_work_modes": [
+      "On-site",
+      "Hybrid",
+      "Remote"
+    ]
+  }
+}
