@@ -20,6 +20,7 @@ if str(PROJECT_ROOT) not in sys.path:
 # ---------------------------------------------------------
 
 from src.collectors.eures_collector import EURESJobCollector
+from src.collectors.canada_jobbank_collector import CanadaJobBankCollector
 
 
 # ---------------------------------------------------------
@@ -250,7 +251,10 @@ def index():
 
         try:
 
-            collector = EURESJobCollector()
+            if country.lower() == "canada":
+                collector = CanadaJobBankCollector()
+            else:
+                collector = EURESJobCollector()
 
             jobs = collector.search(
                 {
